@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html prefix="og: http://ogp.me/ns#" lang="en"> <head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="initial-scale=1, user-scalable=0">
+	<meta name="description" content="Chris Donnelly">
+	<meta name="keywords" content="Chris, Donnelly, Game Engine, C++">
+	<meta name="google" content="notranslate">
+	<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+	<link rel="apple-touch-icon-precomposed" href="favicon.ico">
+	<title>Chris Donnelly (Tunnel Terror Project)</title>
+	<meta property="og:description" content="Chris Donnelly's Portfolio and Resume website">
+	<link href="./style/style.css" rel="stylesheet" type="text/css">
+	<!--[if lt IE 9]><script src="./static/html5.js"></script><![endif]-->
+</head>
+<body>
+	<header>
+		<div class="name"><span class="last">Chris</span> <span class="first">Donnelly</span></div>
+		<div class="job">C++ Engine Developer (Systems) in Frankfurt Am Main, Germany</div>
+		<div class="info">
+			<!-- Icons by W3C Creation Lab -->
+			<img src="./img/github.png" alt="github"> <a href="https://github.com/chris-donnelly" target="_blank">chris-donnelly</a> &emsp;
+			<img src="./img/email.png" alt="email"> <a href="mailto:christdonnelly-phone@hotmail.co.uk" target="_blank">christdonnelly-phone@hotmail.co.uk</a> &emsp;
+			<img src="./img/linkedin.png" alt="email"> <a href="https://linkedin.com/in/chris-donnelly" target="_blank">LinkedIn</a> &emsp;
+			<img src="./img/youtube.png" alt="email"> <a href="https://www.youtube.com/channel/UCILTfquez0BqR3SV-UEpSiQ/videos" target="_blank">Youtube</a> &emsp;
+		</div>
+		<div class="neck"></div>
+	</header>
+	<div class="wrapper">
+		<div class="container">
+				<a href="index.html">&laquo; back to main page</a><br><br>
+
+				<div>
+
+					<a id="contents"></a>
+					<div>
+						<h1>Tunnel Terror</h1><br>
+						<p>Game Engine Architecture, University of Hull, 2016<br>Single/multiplayer tunnel racing game</p>
+
+						<hr>
+						<b>Contents</b>
+						<ul class="contentlist">
+							<li><span><a href="#context">Context</a></span></li>
+							<li><span><a href="#spec">Specification</a></span></li>
+							<li><span><a href="#implementation">Implementation</a></span></li>
+						</ul>
+						<b>Videos</b>
+						<ul class="contentlist">
+							<li><span><a href="https://youtu.be/S1r_RAH7PVs" target="_blank">Game Engine Architecture: Tunnel Terror (youtube)<sup>&#x1F5D7</sup></a></span></li>
+							<li><span><a href="#embeddedvideo" target="#embeddedvideo">Link to embedded video (below)</a></span></li>
+						</ul>
+					</div>	
+				</div>
+
+			<hr>
+			<h2>A single/multi-player tunnel racing game, made in C++</h2><br><br>
+			<img src="img/tunnelterror/main.jpg" alt="Tunnel Terror">
+			<p class="imgtext">Single player screenshot</p>
+			<hr>
+
+			<h1><a name="context">Context</a></h1>
+
+			<p>In learning game engine architecture, collisions and console hardware, the module aims to show the workings of an entity-component system (hybrid), by implementing an 
+			infinite tunnel game. The player moves along a tunnel, avoiding obstacles. Each obstacle avoided increases player score, and speeds up the player's movement (and therefore, 
+			difficulty). Scores are kept in a high score data file. Single and dual-player mode allows two players to move along the tunnel aiming to last the longest. Controls are mouse 
+			and keyboard, and players can select their preferred control scheme.</p>
+			<hr>
+			
+			<h4>See the project in action:</h4>
+				
+				<a name="embeddedvideo"><div class="videocontainer">
+					<iframe class="video" src="https://www.youtube.com/embed/S1r_RAH7PVs" allowfullscreen></iframe>
+				</div></a>
+				<br><br>
+	
+				<hr>
+				<div>
+					<a id="spec"><h1>Specification</h1></a>
+					<p>The application is written in C++11, and is developed for Microsoft Windows 10 (as a Win32 app), and uses a bespoke entity-component system. Further libraries and specifications:</p>
+					<ul class="contentlist">
+						<li><a href="https://www.microsoft.com/en-gb/download/details.aspx?id=6812" target="_blank">Direct3D 11, June 2010 SDK<sup>&#x1F5D7</sup></a>
+						<li><a href="https://glm.g-truc.net/0.9.8/index.html" target="_blank">OpenGL Mathematics v0.9.8.4<sup>&#x1F5D7</sup></a>
+					</ul>
+				</div>
+				<hr>
+
+				<div>
+				<a id="implementation"><h1>Implementation</h1></a>
+				<p>The application is a custom ECS framework, expanded from a bare-bones implementation. Entities are created as groups of components (such as geometry and behaviour) 
+				which are acted upon by represeentative systems (such as the Rendering system acting upon geometry and texturing or lighting elements, or a physics system updating the 
+				position of an object).<br><br>
+
+				Tunnel entites are given a behaviour to give the effect of tunnel traversal, such as the 'ring' or 'join' geometry appearing to race toward the camera. The camera has a 
+				small sine-based movement in the XZ plane to provide a small perspective change to enhance the 3D effect (since conventional shading is not applied, depth may not be as 
+				easily established).<br><br>
+
+				Obstacles are given a rotation value (and random multiplier to control direction and speed) to move around the 'outside' of the tunnel. The randomized multiplier is 
+				ranged within [2..-2] to give up to double-speed rotations in either direction (negative values perfrom rotation in the opposing direction). When an obstacle is 'behind' the player, 
+				it is re-used; placed at the distant end of the playing field with a new rotation value, and the score is increased.<br><br>
+
+				A 'matrix' of collidable objects is built to allow the engine to calculate whether or not action should be taken on collisions between objects (in this case, the player -vs- an 
+				obstacle), meaning callbacks are called ONLY when the correct types collide. The callback calls upon the game logic to act upon collisions (in the game's case, a 'game over') scenario.<br><br>
+
+				Player high scores are stored in a list with maximum size of 10 (when new scores are added, the list is sorted and truncated to maximum size 10) and written to file when the app exits.</p>
+				</div>
+		</div>
+	</div>
+	<footer>
+		Made with &hearts;. Based on work inspired by <a href="//github.com/posquit0/Awesome-CV">Awesome-CV</a>, and with the help of <a href="//harold.kim/">@stypr</a>
+	</footer>
+   </body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html prefix="og: http://ogp.me/ns#" lang="en"> <head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="initial-scale=1, user-scalable=0">
+	<meta name="description" content="Chris Donnelly">
+	<meta name="keywords" content="Chris, Donnelly, Game Engine, C++">
+	<meta name="google" content="notranslate">
+	<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+	<link rel="apple-touch-icon-precomposed" href="favicon.ico">
+	<title>Chris Donnelly</title>
+	<meta property="og:description" content="Chris Donnelly's Portfolio and Resume website">
+	<link href="./style/style.css" rel="stylesheet" type="text/css">
+	<!--[if lt IE 9]><script src="./static/html5.js"></script><![endif]-->
+</head>
+<body>
+	<header>
+		<div class="name"><span class="last">Chris</span> <span class="first">Donnelly</span></div>
+		<div class="job">C++ Engine Developer (Systems) in Frankfurt Am Main, Germany</div>
+		<div class="info">
+			<!-- Icons by W3C Creation Lab -->
+			<img src="./img/github.png" alt="github"> <a href="https://github.com/chris-donnelly" target="_blank">chris-donnelly</a> &emsp;
+			<img src="./img/email.png" alt="email"> <a href="mailto:christdonnelly-phone@hotmail.co.uk" target="_blank">christdonnelly-phone@hotmail.co.uk</a> &emsp;
+			<img src="./img/linkedin.png" alt="email"> <a href="https://linkedin.com/in/chris-donnelly" target="_blank">LinkedIn</a> &emsp;
+			<img src="./img/youtube.png" alt="email"> <a href="https://www.youtube.com/channel/UCILTfquez0BqR3SV-UEpSiQ/videos" target="_blank">Youtube</a> &emsp;
+		</div>
+		<div class="neck"></div>
+	</header>
+	<div class="ram"></div>
+	<div class="wrapper">
+		<div class="container">
+				<a href="index.html">&laquo; back to main page</a><br><br>
+
+				<div>
+				<a id="context"><h1>Context</h1></a>
+				
+				<p>Microsoft's original XBOX console was closer to a custom-built PC than most other consoles; it used intel chips, had a hard disk, and among other features, it used a properietary modification of USB as a connection for its peripherals. The controllers 
+				(the C-Type, S-Type, light gun, etc) use the USB protocol (and hardware) to communicate with the console, even though the physical shape of the connectors looks different, and an extra connector (and therefore wire) is present.
+				</p>
+				
+				<img src="img/xboxpad/xbox.jpg" alt="Original XBOX">
+				<p class="imgtext">The original XBOX, in all its glory (with customized USB connections, front x4)</p>
+			
+				
+				<p>Here's we can see the first-generation XBOX gamepads use for their analog input values:
+ 
+					 <div>
+							<table class="data-table">
+								<thead>
+									<th></th>
+					                <th>Value Range</th>
+					                <th>Deadzone</th>
+								</thead>
+								<tbody>
+								  <tr>
+									<td>Left/Right Trigger</td>
+									<td>0 .. 255 (single axis)</td>
+									<td>&le; 30 (single axis)</td>
+								  </tr>
+								  <tr>
+									<td>Left thumbstick</td>
+									<td>-32768 .. 32767 (per axis)</td>
+									<td>-7849 .. 7849 (per axis)</td>
+								  </tr>
+								  <tr>
+									<td>Right thumbstick</td>
+									<td>-32768 .. 32767 (per axis)</td>
+									<td>-8689 .. 8689 (per axis)</td>
+								  </tr>
+								  <tr>
+									<td>Left/Right Vibration Motor</td>
+									<td>0 .. 65535 (linear)</td>
+									<td>unknown</td>
+								  </tr>
+								</tbody>
+							  </table>
+						</div><!--end of table wrapper div-->
+					
+				<p>Anyway - the main point here is that games some games do not understand the data provided by 360 pads (such as analog triggers or buttons, or the range of the analog sticks may differ).</p>
+				
+				<p>One such example is <b>Tom Clancy's Splinter Cell: Chaos Theory</b> for Windows PC - D-Pad, button and thumbstick values are the same using XInput joypads, but the triggers of an XBOX 360 pad (0 .. 255 single axis analog triggers) don't 
+				function correctly in-game, as this game expects zero/nonzero values (binary/button triggers), not the range of the analog triggers.</p><br>
+												
+			
+					<img src="img/xboxpad/chaos.jpg" alt="Chaos Theory PC">
+				  <p class="imgtext">Splinter Cell: Chaos Theory on PC doesn't work well with XBOX 360 XInput analog triggers</p>
+				
+				
+				<p>It could be argued that <i>technically</i> the 360 triggers work as they provide a zero/nonzeero pattern for being pressed, but this is still a problem, as the value difference between off and on (not pressed vs pressed) is 1 unit of 
+				the 256 travel distance (zero inclusive) the trigger allows, but less than the recommended 30 threshold (deadzone). This would require on-the-fly editing to check that the trigger is either zero, or more than the 30 threshold needed to be 
+				considered pressed, providing a zero/nonzero value.</p>
+				
+				<p><b>But, this way I get to use the pad the game was made for (on the console), and I get to tinker with some hardware.</b></p>
+				
+				</div>
+				
+				<hr>
+				
+				<div>
+					<a id="spec"><h1>Specification</h1></a>
+					<p>Requirements:</p>
+
+					<ul class="contentlist">
+						<li>XBOX controller (S-type or C-type) from first generation XBOX, including the 'breakaway' connector
+						<li>Wire-stripper or wire-stripping blade (my ever-trusted 'Swiss-Army' knife)
+						<li>Soldering Iron and solder
+						<li>Electrical tape or heat-shrink sleeves
+						<li>USB Extension cable (Male Type A to Female Type A)
+						<li><a href="https://www.s-config.com/xbcd-original-xbox-controllers-win10/" target="new" title="XBOX Controller Driver software">XBox Controller Driver</a>
+					</ul><br/>
+
+					<p><i>Note: some cheaper USB extension cables do not follow the wiring colour scheme - voltage testing may be required.</i></p>
+
+					<p><i>Target platform: IBM PC Compatible, running Windows 10 64-bit, build 1803</i>.</p>
+
+				</div>
+				
+				<hr>
+				
+				<div>
+				<a id="implementation"><h1>Implementation</h1></a>
+				
+				<ul class="contentlist">
+					<li><a href="#padanatomy">The XBOX joypad cable</a></li>
+					<li><a href="#stripping">Cutting and stripping the cables</a></li>
+					<li><a href="#soldering">Soldering and finishing</a></li>
+					<li><a href="#drivers">Installing &amp; configuring drivers/software</a></li>
+				</ul>
+				
+					<div>
+				
+						<a id="padanatomy"><h2>The XBOX joypad Cable</h2></a>
+
+						<p>As mentioned above, the XBOX joypad uses a modified version of USB - the cable has the base four lines (D+, D-, GND, PWR), and additional line, used for timing the light gun accessory to the vertical blank (VSYNC) of the output 
+						display (remember, this console was designed to use CRT displays). Just by looking at the connector, it's not too obvious from the shape that this is USB-based, but it is possible to see the 5 connector plates (like the 4 standard USB 
+						plates on a connector).</p>
+
+						<img src="img/xboxpad/xboxusb.jpg" alt="XBOX Connector anatomy">
+						  <p class="imgtext">The connectors and lines in an XBOX controller, and their purposes</p>               
+
+						<p>The extra cable (yellow / VSYNC) is used for timing with special controller accessories (such as the light gun etc) to time the controller with the vertical screen blank; for the purposes of using the joypad, this cable can be removed, or 
+						at least disabled.</p>
+					</div>
+					
+					<div>
+	
+						<a id="stripping"><h2>Cutting and stripping the cables</h2></a>
+
+						<p>The cable was cut near the connector (the part which goes into the console), although I removed the breakaway points, it's easily possible to leave them intact, and cut between the breakaway point and the connector. Inside the main cable is a metallic coating for shielding (which was be peeled back), and the five wires represented in the <a href="#padanatomy">above</a> picture. The outer coating was stripped back 10-20mm for each of the newly-cut parts. This shows the internal red/black/green/white/yellow cables. Each of these cables (except yellow) was stripped back by about 5mm.</p>
+
+						<p>The YELLOW cable (the composite vsync timer) was not stripped back, it was simply safely clipped off/cut, as it is not being used here.</p>
+
+						<p>The USB extension cable was cut into two short parts (a connector and approximately 50mm of cable), and each end stripped back in the same fashion, leaving its four (red/black/green/white) internal cables stripped back by approximately 5mm.</p>
+								
+					</div>
+					
+					<div>
+					
+						<a id="soldering"><h2>Soldering and finishing</h2></a><br/>
+
+						<p>The cutting and stripping above left me with:</p>
+						<ul class="contentlist">
+							<li>XBOX controller, with its wire cut and stripped back, near to the connector
+							<li>XBOX connector and 50mm of cable, internals stripped back by approximately 10mm
+							<li>USB Type A Male connector with 50mm of cable, all four internal lines stripped back
+							<li>USB Type A Female connector with 50mm of cable, all four internal lines stripped back
+						</ul>
+
+						<p>Here's how to connect each wire:</p>
+						
+						<div>
+							<table class="data-table">
+								<thead>
+									<th>PWR</th>
+									<th>D-</th>
+									<th>D+</th>
+									<th>GND</th>
+								</thead>
+								<tbody>
+								  <tr>
+									<td>red - red</td>
+									<td>white - white</td>
+									<td>green - green</td>
+									<td>black - black</td>
+								  </tr>
+								</tbody>
+							  </table>
+						</div><!--end of table wrapper div-->
+						
+						
+						<p>The controller and extension cable MALE connector/cables were soldered together by matching line types. Each line was heat-shrink sleeved (tape can be used) to prevent shorting, 
+						and an external sleeve was applied to protect the cable interior.</p>
+
+						<p>The XBOX Connector (goes into the console) and the extension cable FEMALE connector were soldered together also by matching types (again, sleeved both internally and externally).</p>
+
+						
+						<img src="img/xboxpad/female.jpg" alt="Female USB extension to male xbox connector">
+						  <p class="imgtext">The female extension soldered to the male console connector</p>
+		
+						<p>Effectively, this creates an extension (or passthrough) cable at teh controller's cut point, which is joined together by the opposing ends of the USB extension cable when being used on the XBOX, or allows the pad to be inserted into a 
+						standard PC USB port.</p>
+					   
+						<img src="img/xboxpad/final.jpg" alt="Female USB extension to male xbox connector">
+						  <p class="imgtext">The PC-capable controller, extended to the XBOX connector - tested and functional on XBOX and PC</p>
+
+						<p>The process of installing the XBCD drivers may vary across versions of Windows, and may vary as new releases become available, so please refer to the <a href="" target="new">XBCD</a> website for instructions. Mine were installed under a 
+						'unsigned drivers' boot of Windows to enable the pad to work in Windows 8/10</p>
+
+						<p>And until any remasters are available (please), I can now play Chaos Theory (and other games) using my original XBOX pad on both PC and original XBOX.</p>
+				
+					</div>
+				</div>
+		
+				<hr>
+		
+				<div>
+					<a id="links"><h1>Further Information</h1></a>
+
+						<ul class="contentlist">
+							<li>"Hacking the Xbox: An introduction to reverse engineering" by Andrew "Bunnie" Huang (No Starch Press, ISBN 1593270291) (<a href="http://amzn.eu/aeBMutW" target="new">Amazon</a> / Free copy from <a href="https://bunniefoo.com/nostarch/HackingTheXbox_Free.pdf" target="new">Author's Website</a>)
+							<li><a href="https://www.s-config.com/xbcd-original-xbox-controllers-win10/" target="new">XBCD</a> - XBCD - Original Xbox Controllers with Win10-8 - S-Config
+						</ul>
+				</div>
+
+
+
+		</div>
+	</div>
+	<footer>
+		Made with &hearts;. Based on work inspired by <a href="//github.com/posquit0/Awesome-CV">Awesome-CV</a>, and with the help of <a href="//harold.kim/">@stypr</a>
+	</footer>
+   </body>
+</html>
